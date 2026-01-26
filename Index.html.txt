@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Informasi Agenda OSIS - MTs Nurul Islam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+        /* Sembunyikan spinner pada input number */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number] { -moz-appearance: textfield; }
+        
+        @media print {
+            .no-print { display: none; }
+            .print-only { display: block; }
+            body { background: white; }
+            .editable-input { border: none !important; padding: 0 !important; background: transparent !important; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Navigasi -->
+    <nav class="sticky top-0 z-50 bg-green-700 text-white shadow-lg no-print">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="bg-white p-1 rounded-full text-green-700">
+                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                </div>
+                <span class="font-bold text-lg tracking-tight">OSIS MTs Nurul Islam</span>
+            </div>
+            <div class="hidden md:flex gap-6 text-sm font-medium">
+                <a href="#kalender" class="hover:text-green-200">Kalender</a>
+                <a href="#program" class="hover:text-green-200">Program Kerja</a>
+                <a href="#anggaran" class="hover:text-green-200">Anggaran</a>
+                <a href="#acara" class="hover:text-green-200">Acara</a>
+                <a href="#dokumentasi" class="hover:text-green-200">Dokumentasi</a>
+            </div>
+            <button onclick="window.print()" class="bg-white text-green-700 px-4 py-1.5 rounded-lg font-bold flex items-center gap-2 hover:bg-green-50 transition">
+                <i data-lucide="printer" class="w-4 h-4"></i> Cetak Laporan
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-br from-green-600 to-green-800 text-white py-16 no-print">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Agenda Kegiatan OSIS 2026</h1>
+            <p class="text-xl text-green-100 max-w-2xl mx-auto">Mewujudkan Madrasah yang Religius, Aktif, Kreatif, dan Berintegritas melalui Program Kerja yang Terukur.</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-10 space-y-20">
+
+        <!-- Kalender 2026 -->
+        <section id="kalender">
+            <div class="flex items-center gap-3 mb-8">
+                <i data-lucide="calendar" class="text-green-600 w-8 h-8"></i>
+                <h2 class="text-3xl font-bold">Kalender Tahun 2026</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <script>
+                    const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+                    const daysInMonth = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+                    const events = {
+                        "Januari": { day: 15, title: "Pelantikan Pengurus" },
+                        "Februari": { day: 10, title: "Isro Miroj & Tarhib Ramadhan" },
+                        "Maret": { day: 20, title: "Pesantren Kilat" },
+                        "Agustus": { day: 17, title: "Lomba HUT RI" },
+                        "Desember": { day: 18, title: "Class Meeting" }
+                    };
+
+                    months.forEach((month, index) => {
+                        // Menghitung hari pertama setiap bulan di tahun 2026
+                        // Jan 1 2026 adalah Kamis (day index 4: Sun=0, Mon=1, Tue=2, Wed=3, Thu=4, Fri=5, Sat=6)
+                        const firstDay = new Date(2026, index, 1).getDay();
+                        
+                        let calendarHtml = `
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                                <h3 class="font-bold text-green-700 border-b pb-2 mb-3 text-center">${month} 2026</h3>
+                                <div class="calendar-grid text-[10px] text-gray-400 mb-2 font-bold uppercase text-center">
+                                    <span class="text-red-500">M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span>
+                                </div>
+                                <div class="calendar-grid gap-1 text-sm text-center">
+                        `;
+
+                        // Tambahkan kolom kosong untuk hari sebelum tanggal 1
+                        for (let i = 0; i < firstDay; i++) {
+                            calendarHtml += `<div class="p-1"></div>`;
+                        }
+
+                        // Tambahkan tanggal
+                        for (let day = 1; day <= daysInMonth[index]; day++) {
+                            const isEvent = events[month] && events[month].day === day;
+                            const isSunday = (firstDay + day - 1) % 7 === 0;
+                            
+                            calendarHtml += `
+                                <div class="p-1 rounded ${isEvent ? 'bg-green-600 text-white font-bold' : isSunday ? 'text-red-500 hover:bg-red-50' : 'hover:bg-gray-100'} cursor-default">
+                                    ${day}
+                                </div>
+                            `;
+                        }
+
+                        calendarHtml += `</div>`;
+                        
+                        if (events[month]) {
+                            calendarHtml += `<p class="mt-3 text-[10px] bg-green-50 text-green-700 p-2 rounded leading-tight">📌 <b>Tgl ${events[month].day}:</b> ${events[month].title}</p>`;
+                        } else {
+                            calendarHtml += `<p class="mt-3 text-[10px] text-gray-400 italic">Belum ada agenda besar</p>`;
+                        }
+
+                        calendarHtml += `</div>`;
+                        document.write(calendarHtml);
+                    });
+                </script>
+            </div>
+        </section>
+
+        <!-- Program OSIS Per Sekbid -->
+        <section id="program">
+            <div class="flex items-center gap-3 mb-8">
+                <i data-lucide="briefcase" class="text-green-600 w-8 h-8"></i>
+                <h2 class="text-3xl font-bold">Kegiatan Program OSIS</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-green-500">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i data-lucide="heart" class="w-5 h-5 text-green-600"></i> Keagamaan</h3>
+                    <ul class="text-gray-600 text-sm space-y-2">
+                        <li>• Sholat Dhuha Berjamaah</li>
+                        <li>• Peringatan Hari Besar Islam</li>
+                        <li>• Infaq Jumat Barokah</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-blue-500">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i data-lucide="trophy" class="w-5 h-5 text-blue-600"></i> Ekstrakurikuler</h3>
+                    <ul class="text-gray-600 text-sm space-y-2">
+                        <li>• Pekan Olahraga Madrasah</li>
+                        <li>• Lomba Seni & Kreativitas</li>
+                        <li>• Latihan Dasar Kepemimpinan</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-teal-500">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i data-lucide="trash-2" class="w-5 h-5 text-teal-600"></i> Kebersihan</h3>
+                    <ul class="text-gray-600 text-sm space-y-2">
+                        <li>• Jumat Bersih Lingkungan</li>
+                        <li>• Lomba Kebersihan Kelas</li>
+                        <li>• Duta Kebersihan Madrasah</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-red-500">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i data-lucide="shield" class="w-5 h-5 text-red-600"></i> Keamanan</h3>
+                    <ul class="text-gray-600 text-sm space-y-2">
+                        <li>• Penertiban Kedisiplinan</li>
+                        <li>• Pengawasan Tata Tertib</li>
+                        <li>• Satgas Anti-Perundungan</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-purple-500">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i data-lucide="camera" class="w-5 h-5 text-purple-600"></i> Humas & Dok.</h3>
+                    <ul class="text-gray-600 text-sm space-y-2">
+                        <li>• Pengelolaan Mading Digital</li>
+                        <li>• Liputan Setiap Acara</li>
+                        <li>• Sosialisasi Program OSIS</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Anggaran Kegiatan -->
+        <section id="anggaran" class="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <div class="flex items-center gap-3">
+                    <i data-lucide="wallet" class="text-green-600 w-8 h-8"></i>
+                    <h2 class="text-3xl font-bold">Anggaran Kegiatan</h2>
+                </div>
+                <div class="bg-blue-50 text-blue-700 px-4 py-2 rounded-lg text-xs font-medium no-print">
+                    💡 Masukkan angka anggaran pada kolom di bawah.
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Dana Masuk -->
+                <div>
+                    <h3 class="font-bold text-gray-500 uppercase tracking-widest text-sm mb-4">Dana Masuk</h3>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-green-50 rounded-xl border border-green-100">
+                            <label class="block text-[10px] text-green-600 uppercase font-bold mb-1">Iuran Siswa</label>
+                            <div class="flex items-center gap-1 font-bold text-green-700">
+                                <span class="text-lg">Rp</span>
+                                <input type="number" value="0" class="editable-input bg-transparent border-b border-green-200 focus:border-green-500 outline-none w-full text-lg income" oninput="calculateBudget()">
+                            </div>
+                        </div>
+                        <div class="p-3 bg-green-50 rounded-xl border border-green-100">
+                            <label class="block text-[10px] text-green-600 uppercase font-bold mb-1">Dana Madrasah (BOS)</label>
+                            <div class="flex items-center gap-1 font-bold text-green-700">
+                                <span class="text-lg">Rp</span>
+                                <input type="number" value="0" class="editable-input bg-transparent border-b border-green-200 focus:border-green-500 outline-none w-full text-lg income" oninput="calculateBudget()">
+                            </div>
+                        </div>
+                        <div class="p-3 bg-green-50 rounded-xl border border-green-100">
+                            <label class="block text-[10px] text-green-600 uppercase font-bold mb-1">Sponsor/Donatur</label>
+                            <div class="flex items-center gap-1 font-bold text-green-700">
+                                <span class="text-lg">Rp</span>
+                                <input type="number" value="0" class="editable-input bg-transparent border-b border-green-200 focus:border-green-500 outline-none w-full text-lg income" oninput="calculateBudget()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dana Keluar -->
+                <div>
+                    <h3 class="font-bold text-gray-500 uppercase tracking-widest text-sm mb-4">Dana Keluar</h3>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-red-50 rounded-xl border border-red-100">
+                            <label class="block text-[10px] text-red-600 uppercase font-bold mb-1">Operasional Kegiatan</label>
+                            <div class="flex items-center gap-1 font-bold text-red-700">
+                                <span class="text-lg">Rp</span>
+                                <input type="number" value="0" class="editable-input bg-transparent border-b border-red-200 focus:border-red-500 outline-none w-full text-lg expense" oninput="calculateBudget()">
+                            </div>
+                        </div>
+                        <div class="p-3 bg-red-50 rounded-xl border border-red-100">
+                            <label class="block text-[10px] text-red-600 uppercase font-bold mb-1">Perlengkapan & Lomba</label>
+                            <div class="flex items-center gap-1 font-bold text-red-700">
+                                <span class="text-lg">Rp</span>
+                                <input type="number" value="0" class="editable-input bg-transparent border-b border-red-200 focus:border-red-500 outline-none w-full text-lg expense" oninput="calculateBudget()">
+                            </div>
+                        </div>
+                        <div class="p-3 bg-red-50 rounded-xl border border-red-100">
+                            <label class="block text-[10px] text-red-600 uppercase font-bold mb-1">Konsumsi & Lain-lain</label>
+                            <div class="flex items-center gap-1 font-bold text-red-700">
+                                <span class="text-lg">Rp</span>
+                                <input type="number" value="0" class="editable-input bg-transparent border-b border-red-200 focus:border-red-500 outline-none w-full text-lg expense" oninput="calculateBudget()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rekapitulasi -->
+                <div class="bg-gray-900 text-white p-8 rounded-2xl flex flex-col justify-center shadow-xl">
+                    <h3 class="text-center text-gray-400 text-xs uppercase tracking-widest mb-2 font-bold">Total Saldo Tersedia</h3>
+                    <div id="totalSaldo" class="text-4xl font-extrabold text-center text-green-400 mb-8">Rp 0</div>
+                    
+                    <div class="space-y-4 text-sm border-t border-gray-800 pt-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Total Pemasukan:</span>
+                            <span id="totalIncomeDisplay" class="font-bold text-green-400">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Total Pengeluaran:</span>
+                            <span id="totalExpenseDisplay" class="font-bold text-red-400">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Acara Mendatang -->
+        <section id="acara">
+            <div class="flex items-center gap-3 mb-8">
+                <i data-lucide="megaphone" class="text-green-600 w-8 h-8"></i>
+                <h2 class="text-3xl font-bold">Acara Mendatang</h2>
+            </div>
+            <div class="bg-white overflow-hidden rounded-2xl shadow-sm border border-gray-100">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-gray-50 text-gray-600 uppercase text-[10px] font-bold tracking-wider">
+                            <tr>
+                                <th class="px-6 py-4">Waktu</th>
+                                <th class="px-6 py-4">Kegiatan</th>
+                                <th class="px-6 py-4">Undangan</th>
+                                <th class="px-6 py-4">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100 text-sm">
+                            <tr>
+                                <td class="px-6 py-4 font-medium">15 Jan 2026</td>
+                                <td class="px-6 py-4">Rapat Pleno Sertijab</td>
+                                <td class="px-6 py-4 text-xs">Kepala Madrasah, Pengurus Inti</td>
+                                <td class="px-6 py-4"><span class="px-2 py-1 bg-green-100 text-green-700 rounded text-[10px] font-bold">SELESAI</span></td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium">10 Feb 2026</td>
+                                <td class="px-6 py-4">Peringatan Isro Miroj</td>
+                                <td class="px-6 py-4 text-xs">Seluruh Siswa & Wali Murid</td>
+                                <td class="px-6 py-4"><span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-[10px] font-bold">MENDATANG</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dokumentasi -->
+        <section id="dokumentasi">
+            <div class="flex items-center gap-3 mb-8">
+                <i data-lucide="image" class="text-green-600 w-8 h-8"></i>
+                <h2 class="text-3xl font-bold">Dokumentasi Foto</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Foto Utama Dokumentasi -->
+                <div class="bg-white p-4 rounded-3xl shadow-sm border border-gray-100 space-y-4">
+                    <div class="aspect-video bg-gray-200 rounded-2xl overflow-hidden shadow-sm">
+                        <img id="main-photo" src="https://images.unsplash.com/photo-1577891742292-474818b2834e?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover" alt="Siswa Berpeci di Madrasah">
+                    </div>
+                    <div class="px-2 flex justify-between items-end">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Kegiatan Rutin Madrasah</h4>
+                            <p class="text-sm text-gray-500">Membina karakter siswa melalui pembiasaan religius setiap pagi.</p>
+                        </div>
+                        <label class="cursor-pointer bg-green-600 text-white p-2 rounded-full hover:bg-green-700 transition no-print shadow-md">
+                            <i data-lucide="upload" class="w-5 h-5"></i>
+                            <input type="file" class="hidden" accept="image/*" onchange="updatePhoto(this, 'main-photo')">
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Galeri Tambahan -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="relative group aspect-square bg-gray-200 rounded-2xl overflow-hidden shadow-sm">
+                        <img id="gallery-1" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover" alt="Siswa MTs ">
+                        <label class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition cursor-pointer no-print">
+                            <i data-lucide="camera" class="text-white w-8 h-8"></i>
+                            <input type="file" class="hidden" accept="image/*" onchange="updatePhoto(this, 'gallery-1')">
+                        </label>
+                    </div>
+                    <div class="relative group aspect-square bg-gray-200 rounded-2xl overflow-hidden shadow-sm">
+                        <img id="gallery-2" src="https://images.unsplash.com/photo-1541339907198-e08759df9a13?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover" alt="Siswa Madrasah ">
+                        <label class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition cursor-pointer no-print">
+                            <i data-lucide="camera" class="text-white w-8 h-8"></i>
+                            <input type="file" class="hidden" accept="image/*" onchange="updatePhoto(this, 'gallery-2')">
+                        </label>
+                    </div>
+                    <div class="relative group aspect-square bg-gray-200 rounded-2xl overflow-hidden shadow-sm">
+                        <img id="gallery-3" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover" alt="Belajar di MTs">
+                        <label class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition cursor-pointer no-print">
+                            <i data-lucide="camera" class="text-white w-8 h-8"></i>
+                            <input type="file" class="hidden" accept="image/*" onchange="updatePhoto(this, 'gallery-3')">
+                        </label>
+                    </div>
+                    <div class="aspect-square bg-gray-200 rounded-2xl overflow-hidden shadow-sm flex items-center justify-center bg-green-50 text-green-600 border-2 border-dashed border-green-200">
+                        <label class="text-center cursor-pointer hover:bg-green-100 w-full h-full flex flex-col items-center justify-center transition no-print">
+                            <i data-lucide="plus-circle" class="w-8 h-8 mx-auto mb-1"></i>
+                            <span class="text-[10px] font-bold uppercase tracking-wider">Pilih Foto</span>
+                            <input type="file" class="hidden" accept="image/*" onchange="alert('Foto terpilih!')">
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-100 py-10 no-print border-t">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-500 text-sm">© 2026 OSIS MTs Nurul Islam. Sistem Informasi Agenda Terpadu.</p>
+        </div>
+    </footer>
+
+    <!-- Print View Extra -->
+    <div class="hidden print-only p-12">
+        <div class="text-center border-b-4 border-double border-black pb-4 mb-8">
+            <h1 class="text-3xl font-bold uppercase">Laporan Program Kerja OSIS 2026</h1>
+            <h2 class="text-xl font-bold">MTs NURUL ISLAM</h2>
+            <p class="text-sm italic">Dicetak otomatis oleh Sistem Informasi Agenda OSIS</p>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk memperbarui foto (Local Preview)
+        function updatePhoto(input, targetId) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById(targetId).src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Fungsi memformat angka ke Rupiah
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(number);
+        }
+
+        // Fungsi Kalkulasi
+        function calculateBudget() {
+            const incomeInputs = document.querySelectorAll('.income');
+            const expenseInputs = document.querySelectorAll('.expense');
+            
+            let totalIncome = 0;
+            let totalExpense = 0;
+
+            incomeInputs.forEach(input => {
+                totalIncome += parseFloat(input.value) || 0;
+            });
+
+            expenseInputs.forEach(input => {
+                totalExpense += parseFloat(input.value) || 0;
+            });
+
+            const totalSaldo = totalIncome - totalExpense;
+
+            // Update UI
+            document.getElementById('totalIncomeDisplay').innerText = formatRupiah(totalIncome);
+            document.getElementById('totalExpenseDisplay').innerText = formatRupiah(totalExpense);
+            
+            const saldoEl = document.getElementById('totalSaldo');
+            saldoEl.innerText = formatRupiah(totalSaldo);
+            
+            // Visual feedback untuk saldo negatif
+            if (totalSaldo < 0) {
+                saldoEl.className = "text-4xl font-extrabold text-center text-red-500 mb-8";
+            } else {
+                saldoEl.className = "text-4xl font-extrabold text-center text-green-400 mb-8";
+            }
+        }
+
+        // Inisialisasi Icons dan Kalkulasi
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+            calculateBudget();
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
