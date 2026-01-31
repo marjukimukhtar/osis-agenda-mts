@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSIS MTs Nurul Islam Cabangbungin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css ">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c5f2d;
+            --secondary-color: #97bc62;
+            --accent-color: #ffcc00;
+            --light-color: #f4f9f4;
+            --dark-color: #1a3c1e;
+            --text-color: #333;
+            --text-light: #777;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+        }
+        
+        .logo-text h1 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 0.2rem;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 95, 45, 0.85), rgba(26, 60, 30, 0.9)), url(' https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 4rem 0;
+        }
+        
+        section:nth-child(even) {
+            background-color: var(--light-color);
+        }
+        
+        .section-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+        
+        .section-intro p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+        
+        /* Leadership Cards */
+        .leadership-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 2rem;
+        }
+        
+        .leader-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            width: 300px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .leader-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .leader-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .leader-card h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .leader-position {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Department Styles */
+        .departments-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 2rem;
+        }
+        
+        .department-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .department-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .department-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+        }
+        
+        .department-header h3 {
+            color: white;
+            margin-bottom: 0;
+        }
+        
+        .department-list {
+            padding: 1.5rem;
+        }
+        
+        .member-item {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .member-item:last-child {
+            border-bottom: none;
+        }
+        
+        .member-name {
+            font-weight: 500;
+        }
+        
+        .member-class {
+            color: var(--secondary-color);
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+        
+        /* Programs Section */
+        .programs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 2rem;
+        }
+        
+        .program-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .program-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .program-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .program-list {
+            list-style-type: none;
+            margin-top: 1rem;
+        }
+        
+        .program-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #eee;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .program-list li:before {
+            content: '✓';
+            color: var(--secondary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Contact Info */
+        .contact-info {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .contact-info h2 {
+            color: white;
+            border-bottom-color: var(--accent-color);
+        }
+        
+        .contact-details {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            max-width: 350px;
+            text-align: left;
+        }
+        
+        .contact-icon {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            flex-shrink: 0;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .departments-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .leader-card {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .departments-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .nav-links {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .programs-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-details {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background-color: var(--dark-color);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>OSIS MTs Nurul Islam</h1>
+                        <p>Cabangbungin, Bekasi</p>
+                    </div>
+                </div>
+                <nav>
+                    <div class="nav-links">
+                        <a href="#home">Beranda</a>
+                        <a href="#leadership">Kepemimpinan</a>
+                        <a href="#structure">Struktur OSIS</a>
+                        <a href="#programs">Program Kerja</a>
+                        <a href="#contact">Kontak</a>
+                    </div>
+                </nav>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1 class="fade-in">Organisasi Siswa Intra Sekolah</h1>
+            <p class="fade-in delay-1">MTs Nurul Islam Cabangbungin, Bekasi - Membangun generasi muslim yang berakhlak mulia, berprestasi, dan bertanggung jawab</p>
+            <div class="fade-in delay-2">
+                <p><i class="fas fa-map-marker-alt"></i> Jl. Telukambulu No. 5, Desa Jayalaksana, Kec. Cabangbungin, Kab. Bekasi 17720</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section id="leadership">
+        <div class="container">
+            <div class="section-intro">
+                <h2>Kepemimpinan Madrasah</h2>
+                <p>Struktur kepemimpinan yang membimbing dan mengarahkan kegiatan OSIS MTs Nurul Islam Cabangbungin</p>
+            </div>
+            
+            <div class="leadership-cards">
+                <div class="leader-card fade-in">
+                    <div class="leader-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Asyari, S.Pd.I</h3>
+                    <div class="leader-position">Kepala Madrasah</div>
+                    <p>Memimpin dan mengawasi seluruh kegiatan madrasah serta memberikan arahan untuk pengembangan OSIS</p>
+                </div>
+                
+                <div class="leader-card fade-in delay-1">
+                    <div class="leader-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Jazuli Firmansyah, S.Hum</h3>
+                    <div class="leader-position">Kesiswaan</div>
+                    <p>Bertanggung jawab atas pembinaan dan pengembangan siswa serta kegiatan kesiswaan di madrasah</p>
+                </div>
+                
+                <div class="leader-card fade-in delay-2">
+                    <div class="leader-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Marjuki, S.Pd.I</h3>
+                    <div class="leader-position">Pembina OSIS</div>
+                    <p>Membimbing dan mengarahkan kegiatan OSIS serta memastikan terlaksananya program kerja dengan baik</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OSIS Structure Section -->
+    <section id="structure">
+        <div class="container">
+            <div class="section-intro">
+                <h2>Struktur Pengurus OSIS</h2>
+                <p>Pengurus OSIS periode 2026 yang terdiri dari 5 bidang dengan total 25 anggota</p>
+            </div>
+            
+            <div class="departments-container">
+                <!-- Department 1: Keagamaan -->
+                <div class="department-card fade-in">
+                    <div class="department-header">
+                        <h3>I. Bidang Keagamaan</h3>
+                    </div>
+                    <div class="department-list">
+                        <div class="member-item">
+                            <span class="member-name">Syahrina Fajriyah</span>
+                            <span class="member-class">ISN</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">M. Maftuh Ghazali</span>
+                            <span class="member-class">ITH</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">Zahra Amelia</span>
+                            <span class="member-class">-</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">Neneng Nurhasanah</span>
+                            <span class="member-class">ITH</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">Fajar Rahmatullah</span>
+                            <span class="member-class">SN</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Department 2: Ekstrakurikuler -->
+                <div class="department-card fade-in delay-1">
+                    <div class="department-header">
+                        <h3>II. Bidang Ekstrakurikuler</h3>
+                    </div>
+                    <div class="department-list">
+                        <div class="member-item">
+                            <span class="member-name">Bayu Saputra</span>
+                            <span class="member-class">IThufail</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">Lulun Nafisah</span>
+                            <span class="member-class">ISN</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">Mutiara Ulandari</span>
+                            <span class="member-class">ISN</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">AzQia Rahmadani</span>
+                            <span class="member-class">HMZ</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">Airy Mahsya</span>
+                            <span class="member-class">KHJ</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Department 3: Kebersihan -->
+                <div class="department-card fade-in delay-2">
+                    <div class="department-header">
+                        <h3>III. Bidang Kebersihan</h3>
+                    </div>
+                    <div class="department-list">
+                        <div class="member-item">
+                            <span class="member-name">Siti Nur Eliza</span>
+                            <span class="member-class">ISN</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">Saimah Azizah</span>
+                            <span class="member-class">SN</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">Rifki Ibrahim</span>
+                            <span class="member-class">ITF</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">Mega Aura Nuzha</span>
+                            <span class="member-class">ITH</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">Ai Anggita</span>
+                            <span class="member-class">HMZ</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Department 4: Keamanan -->
+                <div class="department-card fade-in">
+                    <div class="department-header">
+                        <h3>IV. Bidang Keamanan</h3>
+                    </div>
+                    <div class="department-list">
+                        <div class="member-item">
+                            <span class="member-name">M. Haikal Kamil Alakbar</span>
+                            <span class="member-class">HMZ</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">Siti Mahwah</span>
+                            <span class="member-class">KHJ</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">Mulyadi</span>
+                            <span class="member-class">KHJ</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">Indriyani Putri</span>
+                            <span class="member-class">ISN</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">Airin Puspitasari</span>
+                            <span class="member-class">KHJ</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Department 5: Humas dan Dokumentasi -->
+                <div class="department-card fade-in delay-1">
+                    <div class="department-header">
+                        <h3>V. Bidang Humas & Dokumentasi</h3>
+                    </div>
+                    <div class="department-list">
+                        <div class="member-item">
+                            <span class="member-name">Maudy Lestari</span>
+                            <span class="member-class">-</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">Nadia Salsabila</span>
+                            <span class="member-class">-</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">Aisah Nurul Padilah</span>
+                            <span class="member-class">-</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">Jaspira Aprianti</span>
+                            <span class="member-class">-</span>
+                        </div>
+                        <div class="member-item">
+                            <span class="member-name">Zahra Zalilah Fatin</span>
+                            <span class="member-class">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs">
+        <div class="container">
+            <div class="section-intro">
+                <h2>Program Kerja OSIS</h2>
+                <p>Rencana kegiatan OSIS MTs Nurul Islam Cabangbungin untuk periode 2026</p>
+            </div>
+            
+            <div class="programs-container">
+                <!-- Program 1: Keagamaan -->
+                <div class="program-card fade-in">
+                    <div class="program-icon">
+                        <i class="fas fa-mosque"></i>
+                    </div>
+                    <h3>Bidang Keagamaan</h3>
+                    <p>Program untuk meningkatkan keimanan dan ketakwaan siswa:</p>
+                    <ul class="program-list">
+                        <li>Pesantren Ramadhan</li>
+                        <li>Khotmil Qur'an setiap Jumat</li>
+                        <li>Peringatan Hari Besar Islam</li>
+                        <li>Kajian Rutin Keislaman</li>
+                        <li>Lomba Kaligrafi dan Adzan</li>
+                    </ul>
+                </div>
+                
+                <!-- Program 2: Ekstrakurikuler -->
+                <div class="program-card fade-in delay-1">
+                    <div class="program-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <h3>Bidang Ekstrakurikuler</h3>
+                    <p>Program pengembangan bakat dan minat siswa:</p>
+                    <ul class="program-list">
+                        <li>Pembinaan Ekstrakurikuler Pramuka</li>
+                        <li>Pelatihan Seni dan Budaya</li>
+                        <li>Pengembangan Klub Olahraga</li>
+                        <li>Festival Ekstrakurikuler Tahunan</li>
+                        <li>Kompetisi Antarkelas</li>
+                    </ul>
+                </div>
+                
+                <!-- Program 3: Kebersihan -->
+                <div class="program-card fade-in delay-2">
+                    <div class="program-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <h3>Bidang Kebersihan</h3>
+                    <p>Program untuk menciptakan lingkungan madrasah yang bersih:</p>
+                    <ul class="program-list">
+                        <li>Jumat Bersih (kerja bakti)</li>
+                        <li>Penilaian Kelas Terbersih</li>
+                        <li>Penghijauan Lingkungan Madrasah</li>
+                        <li>Pengelolaan Sampah Organik</li>
+                        <li>Pemeliharaan Taman dan Kebun</li>
+                    </ul>
+                </div>
+                
+                <!-- Program 4: Keamanan -->
+                <div class="program-card fade-in">
+                    <div class="program-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Bidang Keamanan</h3>
+                    <p>Program untuk menciptakan lingkungan madrasah yang aman:</p>
+                    <ul class="program-list">
+                        <li>Patroli Keamanan Siswa</li>
+                        <li>Sistem Absensi dan Kedisiplinan</li>
+                        <li>Pencegahan Tawuran dan Bullying</li>
+                        <li>Simulasi Keadaan Darurat</li>
+                        <li>Pengawasan Area Madrasah</li>
+                    </ul>
+                </div>
+                
+                <!-- Program 5: Humas dan Dokumentasi -->
+                <div class="program-card fade-in delay-1">
+                    <div class="program-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Bidang Humas & Dokumentasi</h3>
+                    <p>Program untuk menjaga hubungan dan mendokumentasikan kegiatan:</p>
+                    <ul class="program-list">
+                        <li>Pembuatan Majalah Dinding (Mading)</li>
+                        <li>Dokumentasi Kegiatan Madrasah</li>
+                        <li>Media Sosial OSIS</li>
+                        <li>Kerjasama dengan Komite Madrasah</li>
+                        <li>Penyampaian Informasi kepada Siswa</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-info" id="contact">
+        <div class="container">
+            <h2>Informasi Kontak</h2>
+            
+            <div class="contact-details">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h3>Alamat Madrasah</h3>
+                        <p>Jl. Telukambulu No. 5, Desa Jayalaksana<br>Kec. Cabangbungin, Kab. Bekasi 17720</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div>
+                        <h3>Telepon</h3>
+                        <p>(021) 88901234</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h3>Email</h3>
+                        <p>osis@mtsnurulislamcabangbungin.com</p>
+                        <p>mtsnurulislam84@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h2>OSIS MTs Nurul Islam</h2>
+                        <p>Cabangbungin, Bekasi</p>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2026 OSIS MTs Nurul Islam Cabangbungin. Semua Hak Dilindungi.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+        
+        // Back to top button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 768) {
+                        navLinks.style.display = 'none';
+                    }
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Responsive navigation
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                navLinks.style.display = 'flex';
+            } else {
+                navLinks.style.display = 'none';
+            }
+        });
+        
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add animation class to elements when they come into view
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements that should animate on scroll
+            document.querySelectorAll('.leader-card, .department-card, .program-card').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
